@@ -4,3 +4,5 @@
 _resume_media/
 photo-contact-sheet.jpg
 PRODUCT.md
+dist/
+node_modules/

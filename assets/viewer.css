@@ -1,0 +1,159 @@
+html.wqv-lock,
+html.wqv-lock body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+dialog.wqv {
+  --wqv-paper: #f9f3e9;
+  --wqv-clay: #e99d77;
+  --wqv-edge: clamp(72px, 7vw, 132px);
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  overflow: hidden;
+  background: #201d1a;
+  color: var(--wqv-paper);
+  color-scheme: dark;
+  font: 400 14px/1.5 var(--sans, sans-serif);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.wqv::backdrop { background: #201d1a; }
+.wqv[open] {
+  display: grid;
+  grid-template-columns: var(--wqv-edge) minmax(0, 1fr) var(--wqv-edge);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "top top top" "prev stage next" ". caption .";
+  align-items: center;
+}
+.wqv .wqv-top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  min-height: clamp(62px, 9vh, 88px);
+  padding-inline: calc(var(--wqv-edge) / 2 - 13px) calc(var(--wqv-edge) / 2 - 22px);
+}
+.wqv .wqv-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 clamp(17px, 1.5vw, 22px)/1.5 var(--song, serif);
+  letter-spacing: .08em;
+}
+.wqv button {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  color: var(--wqv-paper);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color .15s ease, background-color .15s ease;
+}
+.wqv button[hidden] { display: none; }
+.wqv button:disabled { opacity: .35; cursor: default; }
+.wqv button:focus-visible { outline: 2px solid var(--wqv-clay); outline-offset: -2px; }
+.wqv button svg { width: 22px; height: 22px; }
+.wqv button.wqv-fit { color: var(--wqv-clay); font-variant-numeric: tabular-nums; }
+.wqv button.wqv-close { margin-left: clamp(16px, 3vw, 40px); }
+.wqv button.wqv-close svg { width: 26px; height: 26px; }
+.wqv .wqv-prev { grid-area: prev; }
+.wqv .wqv-next { grid-area: next; }
+.wqv button:is(.wqv-prev, .wqv-next) {
+  width: clamp(46px, 4vw, 58px);
+  height: clamp(46px, 4vw, 58px);
+  border: 1px solid #f9f3e945;
+}
+.wqv :is(.wqv-prev, .wqv-next) svg { width: 25px; height: 25px; }
+@media (hover: hover) {
+  .wqv button:enabled:hover { background: #f9f3e915; color: var(--wqv-clay); }
+}
+
+.wqv .wqv-stage {
+  grid-area: stage;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  align-self: stretch;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+.wqv .wqv-stage img {
+  grid-area: 1 / 1;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transform-origin: center;
+  cursor: zoom-in;
+  -webkit-touch-callout: none;
+}
+.wqv .wqv-zoomed img { cursor: grab; }
+.wqv .wqv-zoomed:active img { cursor: grabbing; }
+.wqv .wqv-message { grid-area: 1 / 1; pointer-events: none; }
+.wqv .wqv-caption {
+  grid-area: caption;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: clamp(64px, 9vh, 90px);
+  text-align: center;
+  letter-spacing: .06em;
+}
+.wqv .wqv-count {
+  color: var(--wqv-clay);
+  font: italic 18px/1.3 Georgia, serif;
+  white-space: pre;
+}
+.wqv .wqv-label:not(:empty) {
+  padding-left: 20px;
+  border-left: 1px solid #f9f3e945;
+}
+
+@media (max-width: 760px) {
+  dialog.wqv[open] {
+    --wqv-edge: 64px;
+    grid-template-areas: "top top top" "stage stage stage" "prev caption next";
+  }
+  .wqv .wqv-top { min-height: 58px; }
+  .wqv button.wqv-close { margin-left: 6px; }
+  .wqv .wqv-caption {
+    flex-direction: column;
+    gap: 3px;
+    font-size: 13px;
+    min-height: 82px;
+    padding-block: 10px;
+    box-sizing: border-box;
+  }
+  .wqv .wqv-count { font-size: 15px; }
+  .wqv .wqv-label:not(:empty) { padding-left: 0; border: 0; }
+}
+@media (max-height: 500px) {
+  .wqv .wqv-top { min-height: 44px; }
+  .wqv .wqv-caption { min-height: 50px; padding-block: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wqv[open] { animation: wqv-enter .2s ease-out; }
+  @keyframes wqv-enter { from { opacity: 0; } to { opacity: 1; } }
+}

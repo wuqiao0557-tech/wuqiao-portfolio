@@ -135,3 +135,84 @@ stage.addEventListener('touchend', event => {
 stage.addEventListener('touchcancel', () => { touch = null; });
 displayWork(0, false);
 controls.hidden = indexBar.hidden = false;
+
+// Let the browser handle scrubbing and full screen. Only play one soundtrack at a time.
+const films = [...document.querySelectorAll('.film video')];
+for (const video of films) {
+  const start = video.parentElement.querySelector('.start-film');
+  const fallback = video.closest('.film').querySelector('.film-fallback');
+  const showPoster = () => {
+    video.controls = false;
+    start.hidden = false;
+  };
+  const showPlayer = () => {
+    video.controls = true;
+    start.hidden = true;
+  };
+  start.addEventListener('click', async () => {
+    showPlayer();
+    video.focus({preventScroll: true});
+    try {
+      await video.play();
+    } catch (error) {
+      if (error.name !== 'AbortError') fallback.hidden = false;
+    }
+  });
+  video.addEventListener('play', () => {
+    showPlayer();
+    for (const other of films) if (other !== video) other.pause();
+  });
+  video.addEventListener('playing', () => { fallback.hidden = true; });
+  video.addEventListener('error', () => { fallback.hidden = false; });
+  video.addEventListener('ended', () => {
+    const focused = document.activeElement === video;
+    video.load();
+    showPoster();
+    if (focused) start.focus({preventScroll: true});
+  });
+  showPoster();
+}
+
+// Each image comes from the same frame of a different Blender render.
+const comparison = document.querySelector('.comparison');
+const range = comparison.querySelector('input');
+const modes = document.querySelector('.modes');
+const frames = {
+  day: ['晴日', '阳光照进水上乐园，水面映出滑道的倒影'],
+  cool: ['冷池', '冷池里的红色滑道和暗色水面'],
+  model: ['彩色模型', '同一机位下的滑道、泳池与钢架分色模型']
+};
+const leftLabel = comparison.querySelector('.label-left');
+const rightLabel = comparison.querySelector('.label-right');
+
+function updateSplit() {
+  const value = range.valueAsNumber;
+  comparison.style.setProperty('--split', value + '%');
+  const available = comparison.clientWidth;
+  leftLabel.hidden = available * value / 100 < 106;
+  rightLabel.hidden = available * (100 - value) / 100 < 92;
+  range.setAttribute('aria-valuetext', leftLabel.textContent + ' ' + value + '%，' +
+    rightLabel.textContent + ' ' + (100 - value) + '%');
+}
+function setFrame(side, key) {
+  const image = comparison.querySelector('.compare-' + side);
+  image.src = 'assets/films/match-' + key + '.webp';
+  image.alt = frames[key][1];
+  comparison.querySelector('.label-' + side).textContent = frames[key][0];
+}
+for (const button of modes.querySelectorAll('button')) {
+  button.addEventListener('click', () => {
+    const model = button.dataset.mode === 'model';
+    setFrame('left', model ? 'model' : 'day');
+    setFrame('right', model ? 'day' : 'cool');
+    for (const choice of modes.children) {
+      choice.setAttribute('aria-pressed', String(choice === button));
+    }
+    range.value = '50';
+    updateSplit();
+  });
+}
+range.addEventListener('input', updateSplit);
+window.addEventListener('resize', updateSplit);
+modes.hidden = comparison.querySelector('.divider').hidden = range.hidden = false;
+updateSplit();

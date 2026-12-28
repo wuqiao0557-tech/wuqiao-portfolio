@@ -1,6 +1,6 @@
 @font-face {
   font-family: WQSong;
-  src: url("assets/fonts/song.woff2") format("woff2");
+  src: url("assets/fonts/song.woff2?v=7") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -51,7 +51,7 @@ button { border: 0; padding: 0; background: none; color: inherit; font: inherit;
 .brand img { width: 50px }
 .brand span { display: grid; gap: 4px; font: 570 23px/1.15 var(--song); letter-spacing: .18em; text-align: center; padding-left: .18em }
 .brand small { font: 10px/1.1 var(--latin); letter-spacing: .15em; margin-left: -.2em }
-.header nav { display: flex; align-items: center; gap: clamp(25px, 3.6vw, 65px) }
+.header nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 54px); white-space: nowrap }
 .header nav a { position: relative; padding: 10px 0; font-size: 14px; letter-spacing: .08em; transition: color .2s }
 .header nav a[aria-current], .header nav a:hover { color: var(--clay) }
 .header nav a::after { content: ""; position: absolute; left: 50%; bottom: 2px; height: 2px; width: 18px; background: var(--clay); transform: translateX(-50%) scaleX(0); transition: transform .3s var(--ease) }
@@ -125,6 +125,65 @@ h2 .hand { font-size: .85em; transform: rotate(-6deg) translateY(-.02em) }
 .work-index button[aria-pressed=true],.work-index button:hover { color: var(--clay) }
 .work-index i { font: italic 15px/1 var(--latin) }
 .work-index .frame { width: 29%; aspect-ratio: 1.5 }
+/* Short films */
+.film-link svg { border: 1px solid currentColor; border-radius: 50% }
+.cinema { background: #242722; color: var(--paper); padding-block: clamp(52px,5.7vw,102px) }
+.cinema .hand { color: #efab84 }
+.cinema .section-head { align-items: center; margin-bottom: clamp(28px,3.3vw,56px) }
+.film-intro { max-width: min(44em,51%); color: #e2ded3; font-size: clamp(14px,1.07vw,17px); letter-spacing: .035em; text-wrap: pretty }
+.cinema h2 { letter-spacing: .02em }
+.film-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(24px,3.1vw,52px) }
+.screen { position: relative; aspect-ratio: 16/9; background: #191a17; isolation: isolate }
+.screen video { display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: contain; background: #151612 }
+.start-film { position: absolute; inset: 0; width: 100%; height: 100%; color: white; display: grid; place-items: center; background: linear-gradient(transparent 68%,#14110e55) }
+.start-film svg { --size: clamp(54px,4.5vw,76px); width: var(--size); height: var(--size); border: 1px solid #fff9; border-radius: 50%; background: #15151256; fill: currentColor; stroke: none; backdrop-filter: blur(5px); transition: background .25s,transform .3s var(--ease) }
+.start-film time { position: absolute; right: 16px; bottom: 14px; font: 13px/1.4 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: .08em; text-shadow: 0 1px 4px #000 }
+.cinema :focus-visible { outline-color: #efab84 }
+.film h3 { display: flex; gap: .75em; align-items: baseline; margin: 22px 0 12px; font-size: clamp(24px,2.1vw,38px) }
+.film h3 i { color: #efab84; font: italic .6em/1 var(--latin) }
+.film p,.making-text>p:not(.category) { font-size: clamp(14px,1.05vw,17px); line-height: 1.95; letter-spacing: .035em; color: #d3d0c7; text-wrap: pretty }
+.film-fallback { display: inline-block; margin-top: 10px; text-decoration: underline; text-underline-offset: 4px }
+.skills a { display: inline-flex; align-items: center; gap: .4em; color: var(--clay) }
+.skills a svg { width: 15px; height: 15px }
+.making { display: grid; grid-template-columns: 36% 58%; gap: 6%; align-items: center; border-top: 1px solid #faf8f238; margin-top: clamp(45px,5vw,86px); padding-top: clamp(45px,5vw,86px) }
+.making .category { gap: 9px; color: #efab84; font-size: 13px; letter-spacing: .12em }
+.making h3 { margin: .6em 0; font-size: clamp(24px,2.35vw,40px); letter-spacing: .02em }
+.modes { display: flex; gap: 28px; margin-top: 24px }
+.modes button { border-bottom: 1px solid #ffffff42; padding: 9px 0; min-height: 46px; letter-spacing: .06em; color: #d3d0c7; font-size: 14px }
+.modes button[aria-pressed=true],.modes button:hover { color: #efab84; border-color: currentColor }
+.comparison { position: relative; aspect-ratio: 16/9; isolation: isolate; background: #171914; overflow: hidden; user-select: none }
+.comparison img,.comparison input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0 }
+.compare-left { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
+.comparison span { position: absolute; bottom: 5%; background: #141712ab; border: 1px solid #ffffff45; border-radius: 100px; padding: 4px 14px; color: white; font-size: 13px; letter-spacing: .08em }
+.label-left { left: 3% }
+.label-right { right: 3% }
+.divider { display: grid; place-content: center; position: absolute; left: var(--split); top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: white; box-shadow: 0 0 6px #191a17a8 }
+.divider svg { width: 44px; height: 44px; border-radius: 50%; background: var(--paper); stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; box-shadow: 0 1px 8px #21221e55 }
+.comparison input { opacity: 0; cursor: ew-resize; touch-action: pan-y; appearance: none }
+.comparison input::-webkit-slider-thumb { appearance: none; height: 100%; width: 2px }
+.comparison input::-moz-range-thumb { height: 100%; width: 2px; border: 0 }
+.comparison:has(input:focus-visible) { outline: 3px solid #efab84; outline-offset: 5px }
+@media (hover:hover) {
+  .start-film:hover svg { transform: scale(1.08); background: #26211bd9 }
+}
+@media (max-width: 1120px) {
+  .cinema .section-head { display: grid; gap: 20px }
+  .film-intro { max-width: 54em }
+  .making { grid-template-columns: 40% 55%; gap: 5% }
+  .modes { margin-top: 14px }
+}
+@media (max-width: 760px) {
+  .cinema { padding-block: 46px }
+  .film-grid { grid-template-columns: 1fr; gap: 38px }
+  .film h3 { margin: 17px 0 8px }
+  .start-film time { right: 12px; bottom: 10px; font-size: 12px }
+  .making { grid-template-columns: 1fr; gap: 22px; margin-top: 40px; padding-top: 36px }
+  .making .category { font-size: 12px }
+  .making h3 { font-size: clamp(22px,6vw,29px) }
+  .comparison span { padding: 2px 10px; font-size: 12px }
+  .divider svg { width: 36px; height: 36px }
+}
+
 /* Field work */
 .field { background: var(--light) }
 .field .section-head { border-bottom: 1px solid var(--line); padding-bottom: 34px; margin-bottom: 32px }
@@ -201,7 +260,8 @@ footer small { font: 12px/1.6 var(--latin); letter-spacing: .14em }
   .keepsake { width: 89% }
 }
 @media (min-width: 761px) and (max-width: 890px) {
-  .header nav { gap: 19px }
+  .header-inner { gap: 12px }
+  .header nav { gap: clamp(12px,1.85vw,17px) }
   .header nav a { font-size: 13px }
   .greeting { width: 47% }
   h1 { font-size: 68px }
@@ -297,6 +357,7 @@ footer small { font: 12px/1.6 var(--latin); letter-spacing: .14em }
   #works-heading .hand { font-size: .78em }
 }
 @media (max-width: 374px) {
+  .cinema h2 .hand { font-size: .73em }
   #works-heading .hand { display: none }
   .work-index button { font-size: 12px }
   .controls { gap: 5px }
